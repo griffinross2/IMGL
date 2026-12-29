@@ -59,7 +59,6 @@ namespace IMGL {
 		// Get the text length
 		unsigned int textWidth, textHeight;
 		GetTextDimensions(text, textWidth, textHeight);
-		//std::cout << "Text Width: " << textWidth << ", Text Height: " << textHeight << std::endl;
 		int textStart = (width - textWidth) / 2 + x;
 		DrawText(text, textStart, y + (height - textHeight) / 2);
 

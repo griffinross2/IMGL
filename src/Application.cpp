@@ -4,11 +4,15 @@
 #include "Text.h"
 #include "Input.h"
 
-#include <iostream>
+#include <print>
 #include <string>
 #include <memory>
 
 namespace IMGL {
+
+void ErrorCallback(int error, const char* description) {
+	std::println("GLFW Error {}: {}", error, description);
+}
 
 static Application* s_instance = nullptr;
 
@@ -33,6 +37,9 @@ Application::Application() {
 	// Register global key callback
 	glfwSetKeyCallback(m_glfwWindow, KeyEventCallback);
 	glfwSetCharCallback(m_glfwWindow, CharEventCallback);
+
+	// Set error callback
+	glfwSetErrorCallback(ErrorCallback);
 
     m_lastTime = glfwGetTime();
     m_deltaTime = 0.0;
@@ -104,7 +111,6 @@ void Application::draw() {
     Renderer::Render();
 
     glfwSwapBuffers(s_instance->m_glfwWindow);
-
 }
 
 unsigned int Application::height() {
@@ -135,6 +141,10 @@ GLFWwindow* Application::getWindow() {
 
 double Application::deltaTime() {
     return s_instance->m_deltaTime;
+}
+
+bool Application::isMinimized() {
+    return glfwGetWindowAttrib(s_instance->m_glfwWindow, GLFW_ICONIFIED) == GLFW_TRUE;
 }
 
 }

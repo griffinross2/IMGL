@@ -93,7 +93,9 @@ void TextEditBox::draw() {
 	ContainerBackground(Color{ 0.2f, 0.2f, 0.2f, 1.0f });
 	ContainerBorderColor(Color{ 1.0f, 1.0f, 1.0f, 1.0f });
     ContainerBorderThickness(2);
-    ContainerBegin(m_x, m_y, m_width, m_height);
+    ContainerBegin("TextEditBox");
+    ContainerMove(m_x, m_y);
+    ContainerSize(m_width, m_height);
 
     // Draw selection highlight
     if (m_selectionStart != m_selectionEnd) {

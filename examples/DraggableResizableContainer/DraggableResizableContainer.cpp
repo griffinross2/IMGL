@@ -7,9 +7,11 @@
 #include "Text.h"
 #include "Application.h"
 
-#include <iostream>
+#include <print>
 
 using namespace IMGL;
+
+static bool s_dragging = false;
 
 DraggableResizableContainer::DraggableResizableContainer(const std::string& title, int x, int y, unsigned int width, unsigned int height, unsigned int minWidth, unsigned int minHeight) {
     m_title = title;
@@ -37,6 +39,7 @@ void DraggableResizableContainer::drawBegin() {
     TextSize(DefaultTextSize * (xscale + yscale) / 2);
     GetTextDimensions(m_title, textWidth, textHeight);
     int titleBarHeight = textHeight + 15;
+    bool minimized = Application::isMinimized();
 
     unsigned int width, height;
     GetCurrentSpace(width, height);
@@ -74,26 +77,30 @@ void DraggableResizableContainer::drawBegin() {
     }
 
     // Check if the title bar is being dragged
-    std::cout << GetMouseOverContainer() << std::endl;
-	//std::cout << mx << ", " << my << std::endl;
-    if (!m_dragging && !m_resizing && leftButton && IsMouseOverThisContainer() && CheckRectangleBounds(0, m_height - titleBarHeight, m_width, titleBarHeight, mx, my) && CheckInputEnabled(mx, my)) {
+    if (!s_dragging && !m_dragging && !m_resizing && leftButton && IsMouseOverThisContainer() && CheckRectangleBounds(0, m_height - titleBarHeight, m_width, titleBarHeight, mx, my) && CheckInputEnabled(mx, my)) {
         m_dragging = true;
+        s_dragging = true;
         m_dragOffsetX = mx - m_x;
         m_dragOffsetY = my - m_y;
     } else if (m_dragging && leftButton) {
         m_x = mx - m_dragOffsetX;
         m_y = my - m_dragOffsetY;
-    } else {
+    } else if (m_dragging) {
+		s_dragging = false;
         m_dragging = false;
     }
 
     // Bound drag
-    if (m_x < 0) m_x = 0;
-    if (m_x + m_width > static_cast<int>(width)) {
+    if (!minimized && m_x < 0) {
+        m_x = 0;
+    }
+    if (!minimized && m_x + m_width > static_cast<int>(width)) {
         m_x = width - m_width;
     }
-    if (m_y < 0) m_y = 0;
-    if (m_y + m_height > static_cast<int>(height)) {
+    if (!minimized && m_y < 0) {
+        m_y = 0;
+    }
+    if (!minimized && m_y + m_height > static_cast<int>(height)) {
         m_y = height - m_height;
     }
 
@@ -117,14 +124,15 @@ void DraggableResizableContainer::drawBegin() {
     }
 
     // Bound resize
-    if (m_x + m_width > static_cast<int>(width)) {
+	std::println("minimized: {}, {}, {}", minimized, m_width, m_height);
+    if (!minimized && m_x + m_width > static_cast<int>(width)) {
         m_width = width - m_x;
     }
-    if (m_y < 0) {
+    if (!minimized && m_y < 0) {
         m_height = m_y + m_height;
         m_y = 0;
     }
-    if (m_y + m_height > static_cast<int>(height)) {
+    if (!minimized && m_y + m_height > static_cast<int>(height)) {
         m_height = height - m_y;
     }
 }

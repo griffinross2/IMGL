@@ -25,6 +25,7 @@ public:
 	static float hscale();
 	static float vscale();
     static double deltaTime();
+    static bool isMinimized();
 
     static Application* getInstance();
 	static GLFWwindow* getWindow();

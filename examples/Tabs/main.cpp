@@ -90,7 +90,9 @@ void drawTabZero() {
 
     ContainerBorderThickness(0);
 	ContainerBackground({ 0.6f, 0.3f, 0.3f, 0.5f });
-	ContainerBegin(0, 0, width, height-20);
+	ContainerBegin("Tab 0");
+    ContainerMove(0, 0);
+    ContainerSize(width, height - 20);
     ContainerBackground(DefaultContainerColor);
 
     
@@ -110,7 +112,9 @@ void drawTabOne() {
 
     ContainerBorderThickness(0);
     ContainerBackground({ 0.3f, 0.6f, 0.3f, 0.5f });
-    ContainerBegin(0, 0, width, height - 20);
+    ContainerBegin("Tab 1");
+    ContainerMove(0, 0);
+    ContainerSize(width, height - 20);
     ContainerBackground(DefaultContainerColor);
     
     // Draw some text
@@ -129,7 +133,9 @@ void drawTabTwo() {
     
     ContainerBorderThickness(0);
     ContainerBackground({ 0.3f, 0.3f, 0.6f, 0.5f });
-    ContainerBegin(0, 0, width, height - 20);
+    ContainerBegin("Tab 2");
+	ContainerMove(0, 0);
+	ContainerSize(width, height - 20);
     ContainerBackground(DefaultContainerColor);
     
     // Draw some text
