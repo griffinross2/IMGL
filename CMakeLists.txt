@@ -143,7 +143,7 @@ add_custom_command(
     TARGET ${PROJECT_NAME} POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/"
-    "${CMAKE_CURRENT_BINARY_DIR}/shaders"
+    "$<TARGET_FILE_DIR:${PROJECT_NAME}>/shaders"
     COMMENT "Copying in shaders"
 )
 
@@ -152,7 +152,7 @@ add_custom_command(
     TARGET ${PROJECT_NAME} POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
     "${CMAKE_CURRENT_SOURCE_DIR}/fonts/"
-    "${CMAKE_CURRENT_BINARY_DIR}/fonts"
+    "$<TARGET_FILE_DIR:${PROJECT_NAME}>/fonts"
     COMMENT "Copying in fonts"
 )
 
